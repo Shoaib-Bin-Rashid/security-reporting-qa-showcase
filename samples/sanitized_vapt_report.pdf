@@ -1,0 +1,235 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R ] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4181 >>
+stream
+BT
+50 755 Td
+/F2 11 Tf
+(Synthetic Demo Ledger Web & API VAPT QA Report) Tj
+0 -14 Td
+/F1 9 Tf
+(Report ID: SECQA-SYNTH-2026-01 | Window: 2026-11-01 to 2026-11-14 \(Synthetic Staging\)) Tj
+0 -14 Td
+/F1 9 Tf
+(| Generated: 2026-11-15) Tj
+0 -14 Td
+/F1 9 Tf
+(Author: Shoaib Bin Rashid | Scope: api.demo-ledger.example, portal.demo-ledger.example) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(1. Executive Summary & Severity Distribution) Tj
+0 -14 Td
+/F1 9 Tf
+(Severity counts ? Critical: 0 | High: 1 | Medium: 1 | Low: 1 | Info: 1) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(2. Sanitized Technical Findings) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(VAPT-001 [High / 8.1] Missing Object-Level Ownership Check on Invoice Export Endpoint) Tj
+0 -14 Td
+/F1 9 Tf
+(  Asset: api.demo-ledger.example | Endpoint: /api/v1/invoices/1042/export | Category:) Tj
+0 -14 Td
+/F1 9 Tf
+(  A01:2021 / CWE-639 | Status: FIXED) Tj
+0 -14 Td
+/F1 9 Tf
+(  Summary: An authenticated tenant user could request export metadata for another) Tj
+0 -14 Td
+/F1 9 Tf
+(  tenant's invoice record because server-side ownership enforcement was omitted.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Remediation: Enforce tenant ownership scoping in the repository query layer and add) Tj
+0 -14 Td
+/F1 9 Tf
+(  automated authorization regression checks for every resource endpoint.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Evidence EV-001A \(http_summary\): Cross-tenant request returned HTTP 200 instead of 403) Tj
+0 -14 Td
+/F1 9 Tf
+(  [GET /api/v1/invoices/{id}/export Authorization: Bearer <REDACTED> -> 200 OK]) Tj
+0 -14 Td
+/F1 9 Tf
+(  Evidence EV-001B \(http_summary\): Second synthetic tenant record confirmed identical) Tj
+0 -14 Td
+/F1 9 Tf
+(  authorization gap [GET /api/v1/invoices/{id}/export \(tenant B\) -> 200 OK]) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(VAPT-002 [Medium / 6.1] Insufficient Output Encoding in Portal Filter Echo) Tj
+0 -14 Td
+/F1 9 Tf
+(  Asset: portal.demo-ledger.example | Endpoint: /reports/search | Category: A03:2021 /) Tj
+0 -14 Td
+/F1 9 Tf
+(  CWE-79 | Status: PARTIALLY_FIXED) Tj
+0 -14 Td
+/F1 9 Tf
+(  Summary: User-supplied filter terms were rendered inside an HTML attribute without) Tj
+0 -14 Td
+/F1 9 Tf
+(  context-aware escaping, creating client-side markup injection risk.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Remediation: Use framework auto-escaping templates, encode attribute contexts) Tj
+0 -14 Td
+/F1 9 Tf
+(  strictly, and maintain a restrictive Content-Security-Policy.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Evidence EV-002 \(dom_audit\): Unescaped filter attribute confirmed in staging DOM) Tj
+0 -14 Td
+/F1 9 Tf
+(  inspection [GET /reports/search?query=<conceptual_placeholder> -> reflected unescaped]) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(VAPT-003 [Low / 3.7] Permissive Cache-Control Header on Account Profile Response) Tj
+0 -14 Td
+/F1 9 Tf
+(  Asset: portal.demo-ledger.example | Endpoint: /api/v1/profile | Category: A05:2021 /) Tj
+0 -14 Td
+/F1 9 Tf
+(  CWE-524 | Status: FIXED) Tj
+0 -14 Td
+/F1 9 Tf
+(  Summary: Authenticated profile responses omitted 'Cache-Control: no-store', allowing) Tj
+0 -14 Td
+/F1 9 Tf
+(  shared or browser caches to retain account metadata longer than intended.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Remediation: Return 'Cache-Control: no-store' and 'Pragma: no-cache' on all) Tj
+0 -14 Td
+/F1 9 Tf
+(  authenticated API responses containing user or tenant metadata.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Evidence EV-003 \(header_snapshot\): Response lacked no-store directive during staging) Tj
+0 -14 Td
+/F1 9 Tf
+(  verification [HTTP/1.1 200 OK | Cache-Control: private, max-age=300]) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(VAPT-004 [Info / 0.0] Verbose Framework Banner Exposed in Staging API Gateway) Tj
+0 -14 Td
+/F1 9 Tf
+(  Asset: api.demo-ledger.example | Endpoint: /health | Category: A05:2021 / CWE-200 |) Tj
+0 -14 Td
+/F1 9 Tf
+(  Status: OPEN) Tj
+0 -14 Td
+/F1 9 Tf
+(  Summary: The gateway health endpoint returned an exact server patch version header,) Tj
+0 -14 Td
+/F1 9 Tf
+(  which provides unnecessary stack fingerprinting detail.) Tj
+0 -14 Td
+/F1 9 Tf
+(  Remediation: Strip non-essential version headers at the reverse proxy layer.) Tj
+ET
+BT /F1 8 Tf 50 32 Td (Sanitized QA Report - Page 1 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1079 >>
+stream
+BT
+50 755 Td
+/F1 9 Tf
+(  Evidence EV-004 \(header_snapshot\): Server banner header observed on /health response) Tj
+0 -14 Td
+/F1 9 Tf
+(  [HTTP/1.1 200 OK | X-Powered-By: DemoGateway/2.4.1]) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(3. Remediation & Retest Tracker) Tj
+0 -14 Td
+/F1 9 Tf
+(VAPT-001 \(2026-11-12\): OPEN -> FIXED by Shoaib Bin Rashid \(Cross-tenant invoice export) Tj
+0 -14 Td
+/F1 9 Tf
+(now returns HTTP 403 with tenant scope check.\)) Tj
+0 -14 Td
+/F1 9 Tf
+(VAPT-002 \(2026-11-13\): OPEN -> PARTIALLY_FIXED by Shoaib Bin Rashid \(Primary search) Tj
+0 -14 Td
+/F1 9 Tf
+(view encoded; CSV export filter banner still requires escaping.\)) Tj
+0 -14 Td
+/F1 9 Tf
+(VAPT-003 \(2026-11-13\): OPEN -> FIXED by Shoaib Bin Rashid \(Verified Cache-Control: no-) Tj
+0 -14 Td
+/F1 9 Tf
+(store present across authenticated endpoints.\)) Tj
+0 -14 Td
+/F1 9 Tf
+() Tj
+0 -14 Td
+/F2 11 Tf
+(4. Reporting QA Consistency Status) Tj
+0 -14 Td
+/F1 9 Tf
+(PASS: Zero QA consistency defects or redaction violations detected.) Tj
+ET
+BT /F1 8 Tf 50 32 Td (Sanitized QA Report - Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000129 00000 n 
+0000000199 00000 n 
+0000000274 00000 n 
+0000000410 00000 n 
+0000004643 00000 n 
+0000004779 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5910
+%%EOF
